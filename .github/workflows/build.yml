@@ -1,0 +1,31 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  api:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: mvn -B -f backend/pom.xml verify
+
+  windows-client:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21, cache: maven }
+      - run: mvn -B -f client/pom.xml package
+      - shell: bash
+        run: >
+          jpackage --type app-image --name ProductCatalog
+          --input client/target/app --main-jar product-client-1.0.0.jar
+          --main-class com.productapp.client.Launcher --dest client/target/dist
+          ${{ vars.API_URL && format('--java-options -Dapi.url={0}', vars.API_URL) || '' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ProductCatalog-windows
+          path: client/target/dist

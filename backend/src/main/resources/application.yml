@@ -1,0 +1,27 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: jdbc:h2:file:./data/catalog
+    username: sa
+    password: ""
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: none # schema is owned by Flyway
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  cache:
+    cache-names: products,productSearch
+    caffeine:
+      spec: maximumSize=500,expireAfterWrite=5m
+
+app:
+  jwt:
+    # local development only, the prod profile requires JWT_SECRET
+    secret: ${JWT_SECRET:local-dev-secret-change-me-0123456789abcdef}
+    ttl: 1h
