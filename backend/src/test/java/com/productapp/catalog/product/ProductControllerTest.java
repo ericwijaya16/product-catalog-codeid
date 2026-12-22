@@ -2,6 +2,12 @@ package com.productapp.catalog.product;
 
 import com.productapp.catalog.common.GlobalExceptionHandler;
 import com.productapp.catalog.common.NotFoundException;
+import com.productapp.catalog.product.controller.ProductController;
+import com.productapp.catalog.product.dto.PageResponse;
+import com.productapp.catalog.product.dto.ProductResponse;
+import com.productapp.catalog.product.service.ProductFilter;
+import com.productapp.catalog.product.service.ProductService;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;

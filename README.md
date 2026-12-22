@@ -11,11 +11,6 @@ Needs JDK 21 and Maven 3.9+. No database install: H2 writes to `backend/data/`.
 3. In a second terminal: `cd client && mvn javafx:run`
 4. Click **Register**, then **Log in**.
 
-## Tests
-
-`cd backend && mvn verify` runs the tests and fails below 60% line coverage.
-Report: `backend/target/site/jacoco/index.html`.
-
 ## API
 
 | Method | Path | Notes |
@@ -37,24 +32,6 @@ Product endpoints need `Authorization: Bearer <token>`. Errors use the problem+j
 - Async: Java has no async/await. Controllers return `CompletableFuture`, run on virtual threads.
   The client uses `HttpClient.sendAsync`.
 - Schema is versioned with Flyway. Logging goes through Log4j2.
-
-## Assumptions
-
-- "Java as view engine" is met with a JavaFX desktop client instead of a web page.
-- Every logged-in user can manage all products. There are no roles.
-- One API instance. With more, the in-memory cache should move to Redis.
-
-## Not done yet
-
-- Login rate limiting and refresh tokens.
-- Protection against two users editing the same product at once.
-- Automated tests for the desktop client.
-
-## Deploy the API (free): Azure App Service + Neon Postgres
-
-1. Create a free project at neon.com. Copy host, database, user and password.
-2. Install the Azure CLI, run `az login`, then build: `mvn -f backend/pom.xml clean package`
-3. Create the app (the name must be globally unique):
 
 ```bash
 az group create -n catalog-rg -l southeastasia

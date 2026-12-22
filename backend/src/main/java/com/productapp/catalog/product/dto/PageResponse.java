@@ -1,4 +1,4 @@
-package com.productapp.catalog.product;
+package com.productapp.catalog.product.dto;
 
 import java.util.List;
 

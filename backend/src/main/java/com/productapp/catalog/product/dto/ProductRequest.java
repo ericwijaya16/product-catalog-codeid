@@ -1,4 +1,4 @@
-package com.productapp.catalog.product;
+package com.productapp.catalog.product.dto;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;

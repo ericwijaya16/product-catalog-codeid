@@ -1,7 +1,9 @@
-package com.productapp.catalog.product;
+package com.productapp.catalog.product.service;
 
 import jakarta.persistence.criteria.Predicate;
 import org.springframework.data.jpa.domain.Specification;
+
+import com.productapp.catalog.product.entity.Product;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
