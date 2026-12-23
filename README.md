@@ -2,6 +2,12 @@
 
 REST API (Spring Boot 4.1, Java 21) with a JavaFX desktop client.
 
+## Render URL To Test for Backend
+
+https://product-catalog-codeid-backend.onrender.com
+
+You just need to run the app with JavaFX and fill the Server section with URL above.
+
 ## Run locally
 
 Needs JDK 21 and Maven 3.9+. No database install: H2 writes to `backend/data/`.
